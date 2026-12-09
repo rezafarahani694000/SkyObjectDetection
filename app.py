@@ -490,4 +490,4 @@ elif page == "درباره نرم‌افزار":
     st.subheader("درباره نرم‌افزار")
     st.write("سامانه هوشمند تشخیص اشیای آسمانی")
     st.write("طراحی‌شده با Python، Streamlit و YOLO")
-    st.write("نسخه اولیه")
+    st.write("نسخه اولیه1")
