@@ -16,10 +16,16 @@ jobs:
         with:
           python-version: "3.11"
 
-      - run: pip install -r requirements.txt
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
-      - run: python -m py_compile app.py
-            - name: Run Streamlit application
+      - name: Check Python syntax
+        run: python -m py_compile app.py
+
+      - name: Create output directory
+        run: mkdir -p output
+
+      - name: Run Streamlit application
         run: |
           streamlit run app.py --server.headless true --server.port 8501 > streamlit.log 2>&1 &
           echo $! > streamlit.pid
@@ -35,12 +41,11 @@ jobs:
           cat streamlit.log
           exit 1
 
-      - name: Create output directory
-        run: mkdir -p output
-
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: output
-          path: output/
+          path: |
+            output/
+            streamlit.log
           if-no-files-found: ignore
