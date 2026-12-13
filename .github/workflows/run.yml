@@ -21,11 +21,11 @@ jobs:
       - run: python -m py_compile app.py
 
       - name: Create output directory
-  run: mkdir -p output
+        run: mkdir -p output
 
-- uses: actions/upload-artifact@v4
-  if: always()
-  with:
-    name: output
-    path: output/
-    if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: output
+          path: output/
+          if-no-files-found: ignore
